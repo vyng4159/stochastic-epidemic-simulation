@@ -99,7 +99,6 @@ def SIR_prop(Y0, parameters):
     Computes the reaction propensities of the SIR model.
 
     Parameters:
-            t: current time
             Y: current population state [S, I, R]
             parameters: model parameters [beta, gamma, N]
         
@@ -132,7 +131,7 @@ plot_simulation(
 
 def SEIR_prop(Y0, parameters):
     """
-        Computes the reaction propensities of the SIR model.
+        Computes the reaction propensities of the SEIR model.
     
         Parameters:
                 Y0: current population state [S, E, I, R]
@@ -267,7 +266,7 @@ def two_dose_prop(Y0, parameters):
 def two_dose_stoch():
     """
         Returns the stochiometry matrix of the 
-        one dose vaccination model.
+        two dose vaccination model.
         Rows: Reactions [S->E, I->R, E->I, I->D,
                         S->V1, V1->V2, V1->E, V2->E]
         Columns: Population groupings [S, E, I, R, D, V1, V2]
