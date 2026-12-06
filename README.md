@@ -22,3 +22,12 @@ This project uses deterministic and stochastic simulations in order to investiga
 
   # Results
   The simulations illustrate differences between deterministic and stochastic epidemic models, as well as the effects of different vaccination strategies.
+
+  ### Deterministic SIR model
+  ![Deterministic SIR](figures/det_sir.png)
+
+  ### Stochastic SIR model
+  ![Stochastic SIR](figures/stoch_sir.png)
+
+  ### Two-Dose Vaccination model
+  ![Vaccination model](figures/two_dose.png)
