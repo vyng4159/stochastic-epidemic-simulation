@@ -99,7 +99,7 @@ def SIR_prop(Y0, parameters):
     Computes the reaction propensities of the SIR model.
 
     Parameters:
-            Y: current population state [S, I, R]
+            Y0: current population state [S, I, R]
             parameters: model parameters [beta, gamma, N]
         
     Returns: 
@@ -131,15 +131,15 @@ plot_simulation(
 
 def SEIR_prop(Y0, parameters):
     """
-        Computes the reaction propensities of the SEIR model.
+    Computes the reaction propensities of the SEIR model.
     
-        Parameters:
-                Y0: current population state [S, E, I, R]
-                parameters: model parameters
+    Parameters:
+        Y0: current population state [S, E, I, R]
+        parameters: model parameters
             
-        Returns: 
-            Array of infection, recovery 
-            and progression propensities.
+    Returns: 
+        Array of infection, recovery 
+        and progression propensities.
     """
     beta, gamma, population, alfa = parameters
     s, e, i, r = Y0
@@ -206,16 +206,16 @@ plot_simulation(
 
 def VACC_prop(Y0, parameters):
     """
-        Computes the reaction propensities of a vaccination model
-        assuming full protection against infection.
+    Computes the reaction propensities of a vaccination model
+    assuming full protection against infection.
             
-        Parameters:
-            Y0: current population state [S, E, I, R, D, V]
-            parameters: model parameters
+    Parameters:
+        Y0: current population state [S, E, I, R, D, V]
+        parameters: model parameters
                     
-        Returns: 
-            Array of infection, recovery, progression, 
-            death  and vaccination propensities.
+     Returns: 
+        Array of infection, recovery, progression, 
+        death  and vaccination propensities.
     """
     beta, gamma, population, alfa, mu, v = parameters
     s, e, i, r, d, vacc = Y0
@@ -247,16 +247,16 @@ plot_simulation(
 
 def two_dose_prop(Y0, parameters):
     """
-        Computes the reaction propensities of a two dose
-        vaccination model with partial protection against infection.
+    Computes the reaction propensities of a two dose
+    vaccination model with partial protection against infection.
                 
-        Parameters:
+    Parameters:
         Y0: current population state [S, E, I, R, D, V1, V2]
-            parameters: model parameters
+        parameters: model parameters
                         
-        Returns: 
-            Array of propensities for infection, recovery, progression, 
-            death, vaccination and breakthrough infections .
+    Returns: 
+        Array of propensities for infection, recovery, progression, 
+        death, vaccination and breakthrough infections .
     """
     beta, gamma, population, alfa, mu, v1, v2, phi, chi = parameters
     s, e, i, r, d, V1, V2 = Y0
@@ -265,11 +265,11 @@ def two_dose_prop(Y0, parameters):
 
 def two_dose_stoch():
     """
-        Returns the stochiometry matrix of the 
-        two dose vaccination model.
-        Rows: Reactions [S->E, I->R, E->I, I->D,
-                        S->V1, V1->V2, V1->E, V2->E]
-        Columns: Population groupings [S, E, I, R, D, V1, V2]
+    Returns the stochiometry matrix of the 
+    two dose vaccination model.
+    Rows: Reactions [S->E, I->R, E->I, I->D,
+                    S->V1, V1->V2, V1->E, V2->E]
+    Columns: Population groupings [S, E, I, R, D, V1, V2]
     """
     return np.array([[-1, 1, 0, 0, 0, 0, 0], # S->E
                      [0, 0, -1, 1, 0, 0, 0], # I->R
